@@ -11,14 +11,33 @@ Related issues:
 
  The solution to this issue would be to get token with suitable headers or to modify headers manually with matching ones based on the application/browser from where the token was fetched.
 
-This repo makes use of `one time login` url discord sends via email to login without password and retrieve token
+This repo makes use of QR code login option for Desktop devices that Discord provides
 
-**How this works:**
+**How this works (simple):**
 
-1) Prompts user for email associated with their account
-2) Sends a POST request to `/auth/forgot` with the payout `login` set to the email.
-3) User then opens their mail, copies the url from `Login to Discord` button, pastes it when prompted
-4) The code then posts a request to [/auth/one-time-login](https://docs.discord.food/authentication#one-time-login) with payload `ticket` with value from `token` field from the url.
-5) This POST request then returns token value, which is provided to the user. Using this token should enable them to use Discord.py-self (version mentioned in this readme, I am not sure about latest version).
+1) The code displays a QR code
+2) User scans the QR Code with their mobile app from `settings` -> `QR Code` option
+3) The code then returns Token of the account using suitable headers for discord.py-self
 
-> NOTE: DO NOT USE THIS MULTIPLE TIMES IN A SHORT SPAN OF TIME!. Using this multiple times in a short time period may cause discord to disable account temporarily and require a password reset. Other than that its completely fine to use!
+**How to use it:**
+
+**Mobile:**
+```
+cd && cd storage/downloads && git clone https://github.com/owo-dusk/discord-token-fetch && cd discord-token-fetch && pip install -r requirements.txt && python main.py
+```
+
+**Desktop**
+```
+git clone https://github.com/owo-dusk/discord-token-fetch
+pip install -r requirements.txt
+python main.py
+```
+
+A QR Code will be displayed, please scan it with your mobile device. Once done, a token will be displayed!
+
+**How this works (technical part)**
+
+Basically: We implemented https://docs.discord.food/remote-authentication/desktop
+This code acts as a Desktop client for remote authentication.
+
+This is a much safer alternative to `one time code` method implemented at `old_onetime.py`
