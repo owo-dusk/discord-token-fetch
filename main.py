@@ -104,6 +104,11 @@ class AuthClient:
         qr.add_data(url)
         qr.make(fit=True)
         qr.print_ascii(invert=True)
+
+        # Display URL for mobile users to open directly:
+
+        console.print("[#b1a7cc][INFO] If you are on mobile, open url directly on browser. Discord app should automatically open up:[/]")
+        console.print(f"[##da92e8]{url}[/]")
         return True
 
     def _generate_private_and_public_keys(self):
