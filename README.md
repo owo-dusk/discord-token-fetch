@@ -23,7 +23,7 @@ This repo makes use of QR code login option for Desktop devices that Discord pro
 
 **Mobile:**
 ```
-cd && cd storage/downloads && git clone https://github.com/owo-dusk/discord-token-fetch && cd discord-token-fetch && pip install -r requirements.txt && python main.py
+cd && cd storage/downloads && git clone https://github.com/owo-dusk/discord-token-fetch && cd discord-token-fetch && pkg install python-cryptography -y && pip install qrcode && python main.py
 ```
 
 **Desktop**
