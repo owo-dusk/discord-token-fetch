@@ -147,7 +147,8 @@ class AuthClient:
                     token = self._decrypt_token(encrypted_token)
                     console.print(f"[#7ee787][SUCCESS] Token is: {token}[/]")
             else:
-                console.print("[#f0a060][WARN] Failed to get token.[/]")
+                err_text = await resp.text()
+                console.print(f"[#f0a060][WARN] Failed to get token ({resp.status}): {err_text}[/]")
 
 
     def _reset_keys(self):
